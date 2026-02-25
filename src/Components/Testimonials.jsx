@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import './Testimonials.css'
 import next_icon from '../assets/next-icon.png'
 import back_icon from '../assets/back-icon.png'
@@ -7,12 +7,27 @@ import user2 from '../assets/user-2.png'
 import user3 from '../assets/user-3.png'
 import user4 from '../assets/user-4.png'
 const Testimonials = () => {
+
+    const slider = useRef();
+    let tx = 0;
+    const slideForward = () => {
+    if(tx>-50){
+    tx-=25;
+    }
+    slider.current.style.transform = `translateX(${tx}%)`
+    }
+      const slideBackward = () => {
+    if(tx<0){
+    tx+=25;
+    }
+    slider.current.style.transform = `translateX(${tx}%)`
+    }
   return (
     <div className='Testimonials'>
-    <img className='next-btn' src={next_icon} alt="" />
-    <img className='back-btn' src={back_icon} alt="" />
+    <img className='next-btn' src={next_icon} alt="" onClick={slideForward} />
+    <img className='back-btn' src={back_icon} alt="" onClick={slideBackward} />
     <div className='slider'>
-        <ul>
+        <ul ref={slider}>
             <li>
                 <div className='slide'>
                     <div className="user-info">
