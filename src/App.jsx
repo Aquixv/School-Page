@@ -9,8 +9,9 @@ import Campus from './Components/Campus'
 import Testimonials from './Components/Testimonials'
 import Contact from './Components/Contact'
 import Footer from './Components/Footer'
+import VideoPlayer from './Components/VideoPlayer'
 function App() {
-
+const [playState, SetPlayState] = useState(false)
   return (
     <>
     <Navbar></Navbar>
@@ -18,7 +19,7 @@ function App() {
     <div className='container'>
       <Title subTitle='Our Program' title='What We Offer'></Title>
       <Programs></Programs>
-      <About></About>
+      <About SetPlayState = {SetPlayState}></About>
       <Title subTitle='Gallery' title='Campus Photos'></Title>
       <Campus/>
       <Title subTitle='Testimonials' title='What The Students Say'></Title>
@@ -28,6 +29,7 @@ function App() {
     <Contact/>
     <Footer></Footer>
     </div>
+    <VideoPlayer playState={playState} SetPlayState={SetPlayState}></VideoPlayer>
     </>
   )
 }

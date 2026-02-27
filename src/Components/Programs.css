@@ -42,3 +42,12 @@ display: block;
 width: 60px;
 margin-bottom: 10px;
 }
+@media (max-width:650px) {
+.programmes{
+flex-direction: column;
+}
+.programme{
+flex-basis: 100%;
+margin: 20px;
+}
+}

@@ -3,13 +3,13 @@ import './About.css'
 import about_img from '../assets/about.png'
 import play_icon from '../assets/play-icon.png'
 
-const About = () => {
+const About = ({SetPlayState}) => {
   return (
     <>
     <div className='about'>
         <div className='about-left'>
             <img src={about_img} alt="" className='about-img'/>
-            {/* <img src={play_icon} alt="" className='play_icon'/> */}
+            <img src={play_icon} alt="" className='play_icon' onClick={() => {SetPlayState(true)}}/>
         </div>
         <div className='about-right'>
             <h3>About The University</h3>
